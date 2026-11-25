@@ -434,11 +434,20 @@ svg {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 4vw, 48px);
 }
+.workspace-preview > figcaption {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
 .workspace-preview > figcaption h3 {
-  margin: 0 0 16px;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.4;
+}
+.workspace-preview > figcaption p {
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.65;
 }
 .screenshot-frame {
   position: relative;

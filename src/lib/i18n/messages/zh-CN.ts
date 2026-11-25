@@ -107,6 +107,12 @@ export const zhCN = {
         title: "编程工作区",
         alt: "Setsuna Desktop 编程工作区，并排展示 AI 对话、代码审查与集成终端",
       },
+      designCanvas: {
+        title: "AI 设计画布",
+        description:
+          "和 AI 一起搭建可编辑的设计稿，选中图层继续调整，并复用组件和变量。",
+        alt: "Setsuna Desktop 设计画布，展示 AI 对话、选中的后台看板和属性面板",
+      },
       review: {
         title: "Pull Request",
         alt: "Setsuna Desktop Pull Request 工作区，展示 PR 列表、文件差异和检查结果",

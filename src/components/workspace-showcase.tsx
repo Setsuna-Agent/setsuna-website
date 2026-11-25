@@ -2,6 +2,7 @@ import { ScreenshotGallery } from "@/components/screenshot-gallery";
 import type { Messages } from "@/lib/i18n/messages";
 import homeImage from "../../public/images/setsuna-home.png";
 import chatReviewImage from "../../public/images/chat-review.png";
+import designCanvasImage from "../../public/images/design-canvas.webp";
 import pullRequestsImage from "../../public/images/pull-requests.png";
 import automationsImage from "../../public/images/automations.png";
 import pluginsImage from "../../public/images/plugins.png";
@@ -15,6 +16,10 @@ const workspaces = [
   {
     id: "conversation",
     image: chatReviewImage,
+  },
+  {
+    id: "designCanvas",
+    image: designCanvasImage,
   },
   {
     id: "review",

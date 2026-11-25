@@ -113,6 +113,12 @@ export const en: Messages = {
         title: "Coding workspace",
         alt: "Setsuna Desktop coding workspace with an AI conversation, code review, and integrated terminal side by side",
       },
+      designCanvas: {
+        title: "AI design canvas",
+        description:
+          "Build editable designs with AI, refine selected layers, and reuse components and variables.",
+        alt: "Setsuna Desktop design canvas with AI chat, a selected dashboard frame, and the properties panel",
+      },
       review: {
         title: "Pull Request",
         alt: "Setsuna Desktop pull request workspace with a PR list, file diffs, and check results",

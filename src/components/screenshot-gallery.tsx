@@ -21,6 +21,7 @@ const maxScale = 8;
 type Screenshot = {
   image: StaticImageData;
   title: string;
+  description?: string;
   alt: string;
 };
 
@@ -126,10 +127,11 @@ export function ScreenshotGallery({
       }}
     >
       <div className="workspace-stage">
-        {items.map(({ image, title, alt }, index) => (
+        {items.map(({ image, title, description, alt }, index) => (
           <figure key={image.src} className="workspace-preview">
             <figcaption>
               <h3>{title}</h3>
+              {description ? <p>{description}</p> : null}
             </figcaption>
             <button
               type="button"
