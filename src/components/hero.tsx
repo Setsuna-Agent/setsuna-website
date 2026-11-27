@@ -1,24 +1,30 @@
+"use client";
+
 import Image from "next/image";
 import { Download } from "lucide-react";
+import { useDesktopRelease } from "@/components/desktop-release-provider";
 import { GithubIcon } from "@/components/github-icon";
-import { desktopRelease } from "@/lib/downloads";
 import type { Messages } from "@/lib/i18n/messages";
 import { site } from "@/lib/site";
 import heroImage from "../../public/images/hero.webp";
 
 export function Hero({ messages }: { messages: Messages["hero"] }) {
+  const release = useDesktopRelease();
+
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="page-container hero-layout">
         <div className="hero-copy scroll-reveal">
-          <a
-            className="release-badge"
-            href={desktopRelease.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {messages.release.replace("{version}", desktopRelease.version)}
-          </a>
+          {release ? (
+            <a
+              className="release-badge"
+              href={release.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {messages.release.replace("{version}", release.tag)}
+            </a>
+          ) : null}
           <div className="hero-heading">
             <h1 id="hero-title">{site.name}</h1>
             <p>{messages.tagline}</p>

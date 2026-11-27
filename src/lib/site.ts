@@ -1,8 +1,11 @@
+const repositorySlug = "Setsuna-Agent/setsuna-desktop";
+const repository = `https://github.com/${repositorySlug}`;
+
 export const site = {
   name: "Setsuna Desktop",
-  repository: "https://github.com/Setsuna-Agent/setsuna-desktop",
-  releases: "https://github.com/Setsuna-Agent/setsuna-desktop/releases/latest",
-  docs: "https://github.com/Setsuna-Agent/setsuna-desktop/tree/master/docs",
-  license:
-    "https://github.com/Setsuna-Agent/setsuna-desktop/blob/master/LICENSE",
+  repository,
+  releases: `${repository}/releases/latest`,
+  releaseApi: `https://api.github.com/repos/${repositorySlug}/releases/latest`,
+  docs: `${repository}/tree/master/docs`,
+  license: `${repository}/blob/master/LICENSE`,
 } as const;

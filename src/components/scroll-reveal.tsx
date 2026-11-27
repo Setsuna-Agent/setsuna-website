@@ -41,10 +41,7 @@ function applyMotion(block: ScrollBlock, offset: number, opacity: number) {
 
 export function ScrollReveal() {
   useEffect(() => {
-    const blocks = Array.from(
-      document.querySelectorAll<HTMLElement>(".scroll-reveal"),
-      (element) => ({ element, offset: 0, opacity: 1 }),
-    );
+    let blocks: ScrollBlock[] = [];
     const header = document.querySelector<HTMLElement>(".site-header");
     const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -92,6 +89,16 @@ export function ScrollReveal() {
       }
     }
 
+    function refreshBlocks() {
+      const previous = new Map(blocks.map((block) => [block.element, block]));
+      blocks = Array.from(
+        document.querySelectorAll<HTMLElement>(".scroll-reveal"),
+        (element) =>
+          previous.get(element) ?? { element, offset: 0, opacity: 1 },
+      );
+      schedule();
+    }
+
     function reset() {
       if (frame !== undefined) {
         window.cancelAnimationFrame(frame);
@@ -111,12 +118,16 @@ export function ScrollReveal() {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     motionPreference.addEventListener("change", onMotionPreferenceChange);
-    schedule();
+    const main = document.getElementById("main");
+    const observer = new MutationObserver(refreshBlocks);
+    if (main) observer.observe(main, { childList: true, subtree: true });
+    refreshBlocks();
 
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       motionPreference.removeEventListener("change", onMotionPreferenceChange);
+      observer.disconnect();
       reset();
     };
   }, []);

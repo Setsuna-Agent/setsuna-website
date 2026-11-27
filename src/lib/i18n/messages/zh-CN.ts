@@ -19,7 +19,7 @@ export const zhCN = {
     source: "在 GitHub 查看源码",
   },
   hero: {
-    release: "v{version} 已发布 · 支持 macOS 与 Windows",
+    release: "{version} 已发布 · 支持 macOS 与 Windows",
     tagline: "开源的桌面 AI 编程助手",
     download: "下载 macOS 版",
     source: "在 GitHub 查看",

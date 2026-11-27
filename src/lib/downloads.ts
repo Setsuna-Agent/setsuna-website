@@ -1,54 +1,92 @@
 import { site } from "@/lib/site";
 
-// Update this version when publishing new desktop downloads on the website.
-const version = "0.5.1";
-const releaseUrl = `${site.repository}/releases/tag/v${version}`;
-const assetRoot = `${site.repository}/releases/download/v${version}`;
+const variants = [
+  {
+    system: "macos",
+    platform: "macOS",
+    architecture: "Apple Silicon",
+    suffix: "mac-arm64",
+    formats: ["DMG", "ZIP"],
+  },
+  {
+    system: "macos",
+    platform: "macOS",
+    architecture: "Intel",
+    suffix: "mac-x64",
+    formats: ["DMG", "ZIP"],
+  },
+  {
+    system: "windows",
+    platform: "Windows",
+    architecture: "x64",
+    suffix: "windows-x64",
+    formats: ["EXE"],
+  },
+] as const;
 
-export const desktopRelease = {
-  version,
-  url: releaseUrl,
-  downloads: [
-    {
-      system: "macos",
-      platform: "macOS",
-      architecture: "Apple Silicon",
-      files: [
-        {
-          format: "DMG",
-          url: `${assetRoot}/Setsuna-Desktop-${version}-mac-arm64.dmg`,
-        },
-        {
-          format: "ZIP",
-          url: `${assetRoot}/Setsuna-Desktop-${version}-mac-arm64.zip`,
-        },
-      ],
-    },
-    {
-      system: "macos",
-      platform: "macOS",
-      architecture: "Intel",
-      files: [
-        {
-          format: "DMG",
-          url: `${assetRoot}/Setsuna-Desktop-${version}-mac-x64.dmg`,
-        },
-        {
-          format: "ZIP",
-          url: `${assetRoot}/Setsuna-Desktop-${version}-mac-x64.zip`,
-        },
-      ],
-    },
-    {
-      system: "windows",
-      platform: "Windows",
-      architecture: "x64",
-      files: [
-        {
-          format: "EXE",
-          url: `${assetRoot}/Setsuna-Desktop-${version}-windows-x64.exe`,
-        },
-      ],
-    },
-  ],
-} as const;
+type DownloadOption = {
+  system: "macos" | "windows";
+  platform: string;
+  architecture: string;
+  files: { format: "DMG" | "ZIP" | "EXE"; url: string }[];
+};
+
+export type DesktopRelease = {
+  tag: string;
+  url: string;
+  downloads: DownloadOption[];
+};
+
+type GitHubRelease = {
+  tag_name: string;
+  html_url: string;
+  assets: { name: string; browser_download_url: string; state: string }[];
+};
+
+export async function fetchDesktopRelease(
+  options?: Pick<RequestInit, "cache" | "signal">,
+): Promise<DesktopRelease | null> {
+  try {
+    const response = await fetch(site.releaseApi, {
+      headers: { Accept: "application/vnd.github+json" },
+      cache: options?.cache,
+      signal: options?.signal ?? AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return null;
+
+    const release: GitHubRelease = await response.json();
+    if (
+      !release?.tag_name ||
+      !release.html_url?.startsWith(`${site.repository}/releases/tag/`) ||
+      !Array.isArray(release.assets)
+    ) {
+      return null;
+    }
+
+    const assetRoot = `${site.repository}/releases/download/${encodeURIComponent(release.tag_name)}/`;
+    const downloads = variants
+      .map(({ system, platform, architecture, suffix, formats }) => ({
+        system,
+        platform,
+        architecture,
+        files: formats.flatMap((format) => {
+          const ending = `-${suffix}.${format.toLowerCase()}`;
+          const asset = release.assets.find(
+            ({ name, browser_download_url, state }) =>
+              state === "uploaded" &&
+              name.startsWith("Setsuna-Desktop-") &&
+              name.endsWith(ending) &&
+              browser_download_url.startsWith(assetRoot),
+          );
+          return asset ? [{ format, url: asset.browser_download_url }] : [];
+        }),
+      }))
+      .filter(({ files }) => files.length > 0);
+
+    return downloads.length
+      ? { tag: release.tag_name, url: release.html_url, downloads }
+      : null;
+  } catch {
+    return null;
+  }
+}

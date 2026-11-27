@@ -21,7 +21,7 @@ export const en: Messages = {
     source: "View source on GitHub",
   },
   hero: {
-    release: "v{version} released · Available for macOS and Windows",
+    release: "{version} released · Available for macOS and Windows",
     tagline: "Open-source desktop AI coding assistant",
     download: "Download for macOS",
     source: "View on GitHub",

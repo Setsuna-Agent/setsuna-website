@@ -606,6 +606,10 @@ button:focus-visible {
   line-height: 1.2;
 }
 
+.download-fallback {
+  justify-self: center;
+}
+
 .download-option {
   display: grid;
   align-content: space-between;
