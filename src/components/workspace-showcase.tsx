@@ -1,25 +1,19 @@
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
 import type { Messages } from "@/lib/i18n/messages";
-import homeImage from "../../public/images/setsuna-home.png";
-import chatReviewImage from "../../public/images/chat-review.png";
+import assistantImage from "../../public/images/assistant.webp";
+import automationsImage from "../../public/images/automations.webp";
 import designCanvasImage from "../../public/images/design-canvas.webp";
-import pullRequestsImage from "../../public/images/pull-requests.png";
-import automationsImage from "../../public/images/automations.png";
-import pluginsImage from "../../public/images/plugins.png";
-import appBuilderImage from "../../public/images/app-builder.png";
+import pluginsImage from "../../public/images/plugins.webp";
+import pullRequestsImage from "../../public/images/pull-requests.webp";
 
 const workspaces = [
   {
-    id: "home",
-    image: homeImage,
-  },
-  {
-    id: "conversation",
-    image: chatReviewImage,
-  },
-  {
     id: "designCanvas",
     image: designCanvasImage,
+  },
+  {
+    id: "assistant",
+    image: assistantImage,
   },
   {
     id: "review",
@@ -32,10 +26,6 @@ const workspaces = [
   {
     id: "plugins",
     image: pluginsImage,
-  },
-  {
-    id: "appBuilder",
-    image: appBuilderImage,
   },
 ] as const;
 
@@ -50,9 +40,12 @@ export function WorkspaceShowcase({
       className="workspace-section section-block"
       aria-labelledby="workspace-title"
     >
-      <div className="page-container">
-        <div className="section-heading">
-          <h2 id="workspace-title">{messages.title}</h2>
+      <div className="page-container workspace-layout">
+        <div className="section-heading workspace-heading scroll-reveal">
+          <h2 id="workspace-title" className="section-title">
+            {messages.title}
+          </h2>
+          <p>{messages.description}</p>
         </div>
         <ScreenshotGallery
           items={workspaces.map(({ id, image }) => ({
@@ -60,6 +53,7 @@ export function WorkspaceShowcase({
             ...messages.items[id],
           }))}
           messages={messages.preview}
+          spotlightLabel={messages.spotlightLabel}
         />
       </div>
     </section>

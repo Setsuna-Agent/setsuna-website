@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { localePath, locales, resolveLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { withBasePath } from "@/lib/paths";
-import { themeInitScript } from "@/lib/theme";
 import "../globals.css";
 
 const geist = localFont({
@@ -47,8 +46,8 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f8f7f4",
-  colorScheme: "light dark",
+  themeColor: "#0d0d0d",
+  colorScheme: "dark",
 };
 
 export default async function RootLayout({
@@ -60,14 +59,8 @@ export default async function RootLayout({
   const messages = getMessages(locale);
 
   return (
-    <html
-      lang={locale}
-      className={geist.variable}
-      data-theme="light"
-      suppressHydrationWarning
-    >
+    <html lang={locale} className={geist.variable}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {locales.map((language) => (
           <link
             key={language}

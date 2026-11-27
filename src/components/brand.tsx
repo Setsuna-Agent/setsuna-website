@@ -7,13 +7,11 @@ export function Brand({ label }: { label: string }) {
       <Image
         src={setsunaIcon}
         alt=""
-        width={36}
-        height={36}
+        width={28}
+        height={28}
         className="brand-icon"
       />
-      <span>
-        setsuna<span className="text-accent">.</span>
-      </span>
+      <span>setsuna.</span>
     </a>
   );
 }

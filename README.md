@@ -1,6 +1,6 @@
 # Setsuna Website
 
-Setsuna Desktop 的中英文官网，基于 Next.js、Tailwind CSS 和 Three.js。
+Setsuna Desktop 的中英文官网，基于 Next.js 和 Tailwind CSS。
 
 [访问官网](https://setsuna-agent.github.io/setsuna-website/) · [产品仓库](https://github.com/Setsuna-Agent/setsuna-desktop)
 

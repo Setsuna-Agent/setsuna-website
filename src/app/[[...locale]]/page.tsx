@@ -2,10 +2,12 @@ import { notFound } from "next/navigation";
 import { Download } from "@/components/download";
 import { Features } from "@/components/features";
 import { Hero } from "@/components/hero";
+import { LanguageRedirect } from "@/components/language-redirect";
+import { LocalExecution } from "@/components/local-execution";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WorkspaceShowcase } from "@/components/workspace-showcase";
-import { LanguageRedirect } from "@/components/language-redirect";
 import { resolveLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 
@@ -31,9 +33,11 @@ export default async function Home({
         <Hero messages={messages.hero} />
         <Features messages={messages.features} />
         <WorkspaceShowcase messages={messages.workspace} />
+        <LocalExecution messages={messages.local} />
         <Download messages={messages.download} />
       </main>
       <SiteFooter messages={messages.footer} homeLabel={messages.common.home} />
+      <ScrollReveal />
     </>
   );
 }

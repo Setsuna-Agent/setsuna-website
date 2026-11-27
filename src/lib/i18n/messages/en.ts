@@ -17,17 +17,36 @@ export const en: Messages = {
     features: "Features",
     workspace: "Workspace",
     download: "Download",
+    docs: "Docs",
     source: "View source on GitHub",
-    lightMode: "Switch to light mode",
-    darkMode: "Switch to dark mode",
   },
   hero: {
-    description: "Your open-source desktop AI coding assistant.",
-    download: "Download Setsuna",
-    explore: "Explore the app",
+    release: "v{version} released · Available for macOS and Windows",
+    tagline: "Open-source desktop AI coding assistant",
+    download: "Download for macOS",
+    source: "View on GitHub",
+    imageAlt:
+      "Setsuna Desktop with project chat, a code diff, and the tools panel side by side",
   },
   features: {
-    title: "Features",
+    title: "From chat to shipping,\nin one workspace",
+    groups: {
+      code: {
+        title: "Write code",
+        description:
+          "Chat, manage files, and review code in your project context.",
+      },
+      actions: {
+        title: "Let AI take action",
+        description:
+          "Choose when AI can use web pages, apps, and scheduled tasks.",
+      },
+      extensions: {
+        title: "Make it your own",
+        description:
+          "Set up assistants and connect models, tools, and sidebar apps.",
+      },
+    },
     items: {
       conversation: {
         title: "Project chat",
@@ -54,15 +73,10 @@ export const en: Messages = {
         description:
           "Schedule local tasks from chat or a form. Run while Setsuna is open and revisit execution history.",
       },
-      appBuilder: {
-        title: "App builder",
+      assistant: {
+        title: "Assistants",
         description:
-          "Turn a template or idea into a sidebar app. Refine it in chat and reference it with @.",
-      },
-      localTools: {
-        title: "Local tools",
-        description:
-          "Read and write files, apply patches, and run shell commands on your machine.",
+          "Set an assistant’s personality, model, and project access. Connect a QQ bot to assign it tasks in chat.",
       },
       review: {
         title: "Code review",
@@ -72,17 +86,7 @@ export const en: Messages = {
       models: {
         title: "Model selection",
         description:
-          "Connect model providers, switch models, and adjust reasoning effort.",
-      },
-      proxy: {
-        title: "Proxy servers",
-        description:
-          "Manage proxies with separate routes for models, browsing, and backups.",
-      },
-      webdav: {
-        title: "WebDAV backups",
-        description:
-          "Encrypt and back up chats, memories, and settings to WebDAV. Restore when needed.",
+          "Connect providers, switch models for each task, and adjust reasoning effort.",
       },
       extensions: {
         title: "Extensions",
@@ -92,7 +96,10 @@ export const en: Messages = {
     },
   },
   workspace: {
-    title: "Workspace",
+    title: "Your development workflow, in one window",
+    description:
+      "Chat, design, review, and automate with the same project context, so you can switch tasks without explaining it again.",
+    spotlightLabel: "New",
     preview: {
       open: "Enlarge",
       close: "Close preview",
@@ -105,43 +112,63 @@ export const en: Messages = {
       rotateRight: "Rotate right",
     },
     items: {
-      home: {
-        title: "New chat",
-        alt: "Setsuna Desktop new chat screen with projects, workspace selection, and model selection",
-      },
-      conversation: {
-        title: "Coding workspace",
-        alt: "Setsuna Desktop coding workspace with an AI conversation, code review, and integrated terminal side by side",
-      },
       designCanvas: {
         title: "AI design canvas",
         description:
           "Build editable designs with AI, refine selected layers, and reuse components and variables.",
         alt: "Setsuna Desktop design canvas with AI chat, a selected dashboard frame, and the properties panel",
       },
+      assistant: {
+        title: "Assistants",
+        description:
+          "Work with the same assistant over time, with chat history, tasks, and permissions together.",
+        alt: "Setsuna Desktop assistant workspace with the assistant list and chat view",
+      },
       review: {
         title: "Pull Request",
+        description:
+          "Inspect diffs and check results, and handle reviews without switching windows.",
         alt: "Setsuna Desktop pull request workspace with a PR list, file diffs, and check results",
       },
       automations: {
         title: "Automations",
+        description:
+          "Schedule local tasks from chat or a form, and check the history of each run.",
         alt: "Setsuna Desktop automations page with a scheduled task composer and execution history sidebar",
       },
       plugins: {
         title: "Plugins",
+        description:
+          "Manage plugins, Skills, MCP, and Hooks, and enable them as needed.",
         alt: "Setsuna Desktop plugin catalog with installed and featured plugins, plus Skills and MCP navigation",
       },
-      appBuilder: {
-        title: "App builder",
-        alt: "Setsuna Desktop app creation dialog with table, data collection, ECharts, and custom idea templates",
+    },
+  },
+  local: {
+    title: "Your data and tools stay on your machine",
+    description:
+      "Chats and settings are stored locally.\nConfigure network routes to suit your needs.",
+    items: {
+      tools: {
+        title: "Local tools",
+        description:
+          "Read and write files, apply patches, and run shell commands on your machine.",
+      },
+      proxy: {
+        title: "Proxy servers",
+        description:
+          "Set separate routes for the browser, terminal, model providers, and update checks.",
+      },
+      license: {
+        title: "Open source under MIT",
+        description: "Review, modify, and share the source code on GitHub.",
       },
     },
   },
   download: {
-    title: "Download Setsuna Desktop",
+    title: "Get started with Setsuna",
+    description: "Free and open source, available for macOS and Windows.",
     action: "Download",
-    checksums: "SHA256 checksums",
-    allFiles: "All downloads",
   },
   footer: {
     navigation: "Footer navigation",

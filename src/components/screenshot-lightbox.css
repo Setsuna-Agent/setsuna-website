@@ -1,0 +1,109 @@
+.screenshot-lightbox {
+  color: #fff;
+  transition: opacity 200ms ease;
+}
+.screenshot-lightbox .rc-image-preview-mask {
+  background: rgb(0 0 0 / 80%);
+  backdrop-filter: blur(8px);
+}
+.screenshot-lightbox .rc-image-preview-body {
+  /* Keep the initially fitted image clear of navigation and toolbar controls. */
+  padding: 72px 88px 104px;
+}
+.screenshot-lightbox .rc-image-preview-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 180ms ease-out;
+}
+.screenshot-lightbox.rc-image-preview-moving .rc-image-preview-img {
+  cursor: grabbing;
+  transition: none;
+}
+.screenshot-lightbox .rc-image-preview-close,
+.screenshot-lightbox .rc-image-preview-switch {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  background: rgb(24 24 24 / 70%);
+}
+.screenshot-lightbox .rc-image-preview-close {
+  top: 24px;
+  right: 24px;
+}
+.screenshot-lightbox .rc-image-preview-switch-prev {
+  inset-inline-start: 24px;
+}
+.screenshot-lightbox .rc-image-preview-switch-next {
+  inset-inline-end: 24px;
+}
+.screenshot-lightbox .rc-image-preview-footer {
+  left: 16px;
+  right: 16px;
+  transform: none;
+}
+.screenshot-lightbox .rc-image-preview-progress {
+  display: none;
+}
+.screenshot-lightbox-toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  background: rgb(24 24 24 / 85%);
+  backdrop-filter: blur(12px);
+}
+.screenshot-lightbox-action,
+.screenshot-lightbox-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+}
+.screenshot-lightbox-action {
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+.screenshot-lightbox-action:hover:not(:disabled),
+.screenshot-lightbox .rc-image-preview-close:hover,
+.screenshot-lightbox .rc-image-preview-switch:hover:not(:disabled) {
+  background: rgb(255 255 255 / 15%);
+}
+.screenshot-lightbox-action:disabled {
+  opacity: 0.35;
+}
+.screenshot-lightbox button:focus-visible {
+  outline-color: #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screenshot-lightbox,
+  .screenshot-lightbox .rc-image-preview-img {
+    transition: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .screenshot-lightbox .rc-image-preview-body {
+    padding-inline: 64px;
+  }
+  .screenshot-lightbox .rc-image-preview-close {
+    top: 16px;
+    right: 16px;
+  }
+  .screenshot-lightbox .rc-image-preview-switch-prev {
+    inset-inline-start: 8px;
+  }
+  .screenshot-lightbox .rc-image-preview-switch-next {
+    inset-inline-end: 8px;
+  }
+}
