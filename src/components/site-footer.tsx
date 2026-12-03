@@ -17,7 +17,7 @@ export function SiteFooter({
           <a href={site.repository} target="_blank" rel="noreferrer">
             GitHub
           </a>
-          <a href={site.docs} target="_blank" rel="noreferrer">
+          <a href={site.docs}>
             {messages.docs}
           </a>
           <a

@@ -17,7 +17,7 @@ export const en: Messages = {
     features: "Features",
     workspace: "Workspace",
     download: "Download",
-    docs: "Docs",
+    docs: "Docs (中文)",
     source: "View source on GitHub",
   },
   hero: {
@@ -172,7 +172,7 @@ export const en: Messages = {
   },
   footer: {
     navigation: "Footer navigation",
-    docs: "Docs",
+    docs: "Docs (中文)",
     feedback: "Feedback",
     backToTop: "Back to top ↑",
   },
