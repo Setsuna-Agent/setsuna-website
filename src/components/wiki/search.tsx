@@ -1,13 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
-import { withBasePath } from "@/lib/paths";
+import { wikiPath, withBasePath } from "@/lib/paths";
 import { searchWiki, type SearchSection } from "@/lib/wiki-search";
 
-export function WikiSearch() {
+export function WikiSearch({ version }: { version: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const resultList = useRef<HTMLUListElement>(null);
   const request = useRef<Promise<SearchSection[]> | null>(null);
   const [sections, setSections] = useState<SearchSection[]>([]);
   const [query, setQuery] = useState("");
@@ -20,12 +22,12 @@ export function WikiSearch() {
     input.current?.focus();
     if (!request.current) {
       setStatus("loading");
-      request.current = fetch(withBasePath("/wiki-search.json")).then(
-        (response) => {
-          if (!response.ok) throw new Error("Search index unavailable");
-          return response.json();
-        },
-      );
+      request.current = fetch(
+        withBasePath("/wiki-search.json") + "?v=" + version,
+      ).then((response) => {
+        if (!response.ok) throw new Error("Search index unavailable");
+        return response.json();
+      });
     }
     try {
       const index = await request.current;
@@ -35,7 +37,7 @@ export function WikiSearch() {
       request.current = null;
       setStatus("failed");
     }
-  }, []);
+  }, [version]);
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
@@ -49,6 +51,32 @@ export function WikiSearch() {
   }, [open]);
 
   const matches = useMemo(() => searchWiki(sections, query), [sections, query]);
+  function navigateResults(event: React.KeyboardEvent<HTMLDialogElement>) {
+    if (
+      event.nativeEvent.isComposing ||
+      event.altKey ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey
+    )
+      return;
+    const results = Array.from(resultList.current?.querySelectorAll("a") ?? []);
+    if (!results.length) return;
+    const fromInput = event.target === input.current;
+    const position = results.indexOf(event.target as HTMLAnchorElement);
+    if (!fromInput && position < 0) return;
+    if (event.key === "Enter" && fromInput) {
+      event.preventDefault();
+      results[0].click();
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      results[Math.min(position + 1, results.length - 1)].focus();
+    } else if (event.key === "ArrowUp" && !fromInput) {
+      event.preventDefault();
+      (results[position - 1] ?? input.current)?.focus();
+    }
+  }
+
   return (
     <>
       <button
@@ -57,13 +85,14 @@ export function WikiSearch() {
         aria-haspopup="dialog"
         onClick={open}
       >
-        <Search size={16} />
+        <Search size={16} aria-hidden="true" />
         搜索文档
       </button>
       <dialog
         className="wiki-search-dialog"
         ref={dialog}
         aria-label="搜索文档"
+        onKeyDown={navigateResults}
         onClose={() => setQuery("")}
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current.close();
@@ -99,23 +128,23 @@ export function WikiSearch() {
               "没有找到相关文档"}
           </div>
           {!!matches.length && (
-            <ul className="wiki-results">
+            <ul className="wiki-results" ref={resultList}>
               {matches.map(({ section, snippet }) => (
                 <li key={section.slug}>
-                  <a
+                  <Link
                     href={
-                      withBasePath(`/wiki/${section.slug}/`) +
+                      wikiPath(section.slug) +
                       "#" +
                       encodeURIComponent(section.id)
                     }
-                    onClick={() => dialog.current?.close()}
+                    onNavigate={() => dialog.current?.close()}
                   >
                     <strong>{section.title}</strong>
                     {section.heading !== section.title && (
                       <span>{section.heading}</span>
                     )}
                     {snippet && <p>{snippet}</p>}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

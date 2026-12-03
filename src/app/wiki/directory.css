@@ -1,0 +1,50 @@
+.wiki-directory-list {
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 0 6px 6px 0;
+}
+.wiki-directory-list section + section {
+  margin-top: 18px;
+}
+.wiki-directory-list h2,
+.wiki-directory-list li a {
+  padding-inline: 6px;
+}
+.wiki-directory-list h2 {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--foreground);
+}
+.wiki-directory-list li a {
+  display: block;
+  padding-block: 4px;
+  color: var(--wiki-dim);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.wiki-directory-list a[aria-current="page"] {
+  border-radius: 5px;
+  background-color: #f6ece9;
+  color: var(--accent);
+  font-weight: 550;
+}
+.wiki-directory-list a:focus-visible {
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .wiki-directory-list a:not([aria-current]):hover {
+    color: var(--foreground);
+  }
+}
+@media (hover: hover) and (forced-colors: none) {
+  .wiki-sidebar .wiki-directory-list {
+    --wiki-scroll-thumb: #d7dad3;
+  }
+  .wiki-sidebar .wiki-directory-list:is(:hover, :focus-within) {
+    --wiki-scroll-thumb: #969d93;
+  }
+}

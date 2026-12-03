@@ -1,9 +1,9 @@
 // GitHub's official Octicons mark (MIT), see THIRD_PARTY_NOTICES.md.
-export function GithubIcon() {
+export function GithubIcon({ size = 19 }: { size?: number }) {
   return (
     <svg
-      width="19"
-      height="19"
+      width={size}
+      height={size}
       viewBox="0 0 16 16"
       fill="currentColor"
       aria-hidden="true"

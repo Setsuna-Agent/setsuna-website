@@ -1,0 +1,56 @@
+.wiki-reader-tools {
+  display: none;
+}
+.wiki-toc a[aria-current="location"],
+.wiki-section-menu a[aria-current="location"] {
+  font-weight: 650;
+  color: var(--foreground);
+}
+@media (max-width: 1080px) {
+  .wiki-reader-tools {
+    --toolbar-height: 42px;
+    position: sticky;
+    z-index: 5;
+    top: calc(var(--wiki-header-height) + 1px);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: var(--toolbar-height);
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--wiki-line);
+    background: var(--background);
+  }
+  .wiki-prose :is(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: 42px;
+  }
+  .wiki-reader-tools > details > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    color: var(--wiki-body);
+    font-size: 14px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .wiki-menu-panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: min(55dvh, 28rem);
+    padding: 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--background);
+    border: 1px solid var(--wiki-line);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 20px #25292315;
+  }
+  .wiki-mobile-directory {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .wiki-mobile-directory {
+    display: block;
+  }
+}

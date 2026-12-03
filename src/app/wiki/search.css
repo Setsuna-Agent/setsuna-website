@@ -4,16 +4,20 @@
   transform: translateX(-50%);
   width: min(580px, calc(100% - 32px));
   max-height: 70dvh;
-  color: var(--wiki-text);
-  background: #1b1b19;
-  border: 1px solid #4b4a46;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--wiki-line);
   border-radius: 14px;
-  box-shadow: 0 20px 80px #0007;
+  box-shadow: 0 20px 64px #25292326;
 }
 .wiki-search-dialog::backdrop {
-  background: #000a;
+  background: #20241f52;
 }
 .wiki-search-field {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--background);
   display: flex;
   align-items: center;
   padding: 13px 17px;
@@ -27,7 +31,7 @@
   outline: 0;
 }
 .wiki-search-field:focus-within {
-  box-shadow: inset 0 -2px var(--wiki-orange);
+  box-shadow: inset 0 -2px var(--accent);
 }
 .wiki-search-field button {
   padding: 5px;
@@ -46,12 +50,13 @@
   border-radius: 6px;
 }
 .wiki-results a:is(:hover, :focus-visible) {
-  background: #30302c;
+  background: var(--wiki-surface);
 }
 .wiki-results span {
-  margin-left: 0.6em;
+  display: block;
+  margin-top: 2px;
   font-size: 13px;
-  color: var(--wiki-orange);
+  color: var(--accent);
 }
 .wiki-results p {
   margin-top: 3px;

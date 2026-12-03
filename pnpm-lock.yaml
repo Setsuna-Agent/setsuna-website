@@ -12,6 +12,7 @@ specifiers:
   eslint: ^9.39.1
   eslint-config-next: 16.3.5
   github-slugger: 2.0.0
+  highlight.js: '11'
   lucide-react: 1.47.0
   marked: 17.0.6
   next: 16.3.5
@@ -40,6 +41,7 @@ devDependencies:
   eslint: 9.39.5
   eslint-config-next: 16.3.5_boo5s3icksqxcrawblocb55zby
   github-slugger: 2.0.0
+  highlight.js: 11.12.0
   marked: 17.0.6
   prettier: 3.9.8
   serve: 14.2.6
@@ -2712,6 +2714,11 @@ packages:
     resolution: {integrity: sha512-6pEjquH3rqaI6cYAXYPcz9MS4rY6R4ngRgrgfDshRptUZIc3lw0MCIJIGDj9++mfySOuPTHB4nrSW99BCvOPIA==}
     dependencies:
       hermes-estree: 0.25.1
+    dev: true
+
+  /highlight.js/11.12.0:
+    resolution: {integrity: sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg==}
+    engines: {node: '>=12.0.0'}
     dev: true
 
   /htmlparser2/10.1.0:

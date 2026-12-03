@@ -1,39 +1,34 @@
-import { ChevronDown } from "lucide-react";
-import { wikiGroups, wikiHref, type WikiPage } from "@/lib/wiki";
+import Link from "next/link";
+import { wikiPath } from "@/lib/paths";
+import type { WikiNavigationArea } from "@/lib/wiki";
 
 export function WikiDirectory({
-  pages,
+  groups,
   current,
 }: {
-  pages: WikiPage[];
-  current?: WikiPage;
+  groups: WikiNavigationArea["groups"];
+  current: string;
 }) {
   return (
-    <div className="wiki-groups">
-      {wikiGroups(pages).map((group) => (
-        <details
-          key={group.key}
-          open={current ? group.key === current.group : undefined}
-        >
-          <summary>
-            {group.name}
-            <ChevronDown size={16} aria-hidden="true" />
-          </summary>
+    <div className="wiki-directory-list">
+      {groups.map(({ key, name, pages: members }) => (
+        <section key={key}>
+          <h2>{name}</h2>
           <ul>
-            {group.pages.map((page) => (
+            {members.map((page) => (
               <li key={page.slug}>
-                <a
-                  href={wikiHref(page.slug)}
-                  aria-current={
-                    page.slug === current?.slug ? "page" : undefined
-                  }
+                <Link
+                  href={wikiPath(page.slug)}
+                  prefetch={false}
+                  title={page.title}
+                  aria-current={page.slug === current ? "page" : undefined}
                 >
                   {page.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
-        </details>
+        </section>
       ))}
     </div>
   );

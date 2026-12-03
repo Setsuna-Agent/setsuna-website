@@ -1,15 +1,23 @@
-import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
-import { Brand } from "@/components/brand";
-import { WikiSearch } from "@/components/wiki/search";
-import { withBasePath } from "@/lib/paths";
-import { wikiHref } from "@/lib/wiki";
+import type { Metadata, Viewport } from "next";
+import { BackToTop } from "@/components/wiki/back-to-top";
+import { WikiShell } from "@/components/wiki/shell";
+import { wikiNavigation, wikiPages, wikiVersion } from "@/lib/wiki";
 import { geist } from "../font";
 import "../globals.css";
+import "./prose.css";
+import "./search.css";
+import "./directory.css";
+import "./reader-navigation.css";
+import "./interaction.css";
 import "./wiki.css";
 
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#ffffff",
+};
+
 export const metadata: Metadata = {
-  title: { default: "Setsuna 使用指南", template: "%s · Setsuna Wiki" },
+  title: { default: "Setsuna 文档", template: "%s · Setsuna Wiki" },
   description:
     "从第一次项目对话开始，学习使用 Setsuna Desktop，并查阅功能、扩展和开发文档。",
 };
@@ -20,29 +28,20 @@ export default function WikiLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="zh-CN" className={geist.variable}>
-      <body className="wiki">
+    <html
+      lang="zh-CN"
+      className={`wiki ${geist.variable}`}
+      data-scroll-behavior="smooth"
+    >
+      <body id="wiki-top" tabIndex={-1}>
         <a className="skip-link" href="#main">
           跳到正文
         </a>
-        <header className="wiki-header">
-          <div className="wiki-header-inner">
-            <Brand label="Setsuna 官网" href={withBasePath("/")} />
-            <span aria-hidden="true" className="wiki-header-sep">
-              /
-            </span>
-            <a href={wikiHref()} className="wiki-wordmark">
-              Wiki
-            </a>
-            <div className="wiki-actions">
-              <WikiSearch />
-              <a className="wiki-site-link" href={withBasePath("/")}>
-                官网 <ArrowUpRight size={15} />
-              </a>
-            </div>
-          </div>
-        </header>
-        {children}
+
+        <WikiShell areas={wikiNavigation(wikiPages())} version={wikiVersion}>
+          {children}
+        </WikiShell>
+        <BackToTop />
       </body>
     </html>
   );

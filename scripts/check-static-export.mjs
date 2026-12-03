@@ -1,3 +1,4 @@
+import { wikiArticlePath } from "../src/lib/wiki-path.mjs";
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -6,22 +7,35 @@ import { load } from "cheerio/slim";
 const output = path.resolve("out");
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
 const origin = "https://static-export.invalid";
-const catalog = JSON.parse(await readFile(".wiki/catalog.json", "utf8"));
+const { pages: catalog } = JSON.parse(
+  await readFile(".wiki/catalog.json", "utf8"),
+);
 const locales = new Map([
   ["/", "zh-CN"],
   ["/zh-CN/", "zh-CN"],
   ["/en/", "en"],
 ]);
-const wikiHome = "/wiki/";
-const articleRoute = (slug) => wikiHome + slug + "/";
+const wikiRoot = "/wiki/";
+const articleRoute = wikiArticlePath;
+const quickstart = catalog.find((page) => page.slug === "quickstart");
+assert.ok(quickstart, "Missing Quickstart article");
+const startRoute = articleRoute(quickstart.slug);
 const articles = catalog.map((page) => articleRoute(page.slug));
-const routes = [...locales.keys(), wikiHome, ...articles];
+const listedRoutes = catalog
+  .filter((page) => page.listed)
+  .map((page) => articleRoute(page.slug));
+const routes = [...locales.keys(), wikiRoot, ...articles];
 const fragments = new Map();
 const localFiles = new Set();
 const links = [];
+const areaEntries = new Set();
+const directoryArticles = new Set();
 
 for (const route of routes) {
-  const html = await readFile(path.join(output, route, "index.html"), "utf8");
+  const html = await readFile(
+    path.join(output, decodeURIComponent(route), "index.html"),
+    "utf8",
+  );
   const $ = load(html);
   assert.equal(
     $("html").attr("lang"),
@@ -39,7 +53,7 @@ for (const route of routes) {
   );
   if (locales.has(route))
     assert.ok(
-      $(`a[href="${basePath}${wikiHome}"]`).length,
+      $(`a[href="${basePath}${startRoute}"]`).length,
       "Missing Wiki entry at " + route,
     );
   fragments.set(
@@ -58,26 +72,43 @@ for (const route of routes) {
       url.pathname.startsWith(basePath + "/"),
       "Missing base path in " + route + ": " + value,
     );
-    const target = decodeURIComponent(url.pathname.slice(basePath.length));
+    const target = url.pathname.slice(basePath.length);
     localFiles.add(
-      path.join(output, target, target.endsWith("/") ? "index.html" : ""),
+      path.join(
+        output,
+        decodeURIComponent(target),
+        target.endsWith("/") ? "index.html" : "",
+      ),
     );
     if (url.hash)
       links.push({ route, target, id: decodeURIComponent(url.hash.slice(1)) });
   }
-  if (route === wikiHome) {
-    const destinations = new Set(
-      $("main a[href]")
-        .map((_, n) => n.attribs.href.split("#")[0])
-        .get(),
+  if (route === wikiRoot) {
+    assert.equal(
+      $("article h1").text(),
+      quickstart.title,
+      "Wiki root must open Quickstart",
     );
-    for (const article of articles)
+    for (const entry of $(".wiki-areas a[href]")) {
+      areaEntries.add(entry.attribs.href);
+    }
+  } else if (areaEntries.has(basePath + route)) {
+    for (const link of $(".wiki-sidebar .wiki-directory-list a[href]")) {
+      const href = link.attribs.href;
       assert.ok(
-        destinations.has(basePath + article),
-        "Missing directory entry for " + article,
+        !directoryArticles.has(href),
+        "Duplicate article in Wiki directories: " + href,
       );
+      directoryArticles.add(href);
+    }
   }
 }
+
+assert.deepEqual(
+  directoryArticles,
+  new Set(listedRoutes.map((route) => basePath + route)),
+  "Wiki category directories and article list differ",
+);
 
 const sections = JSON.parse(
   await readFile(path.join(output, "wiki-search.json"), "utf8"),
@@ -90,7 +121,7 @@ for (const section of sections) {
 }
 assert.deepEqual(
   searchable,
-  new Set(articles),
+  new Set(listedRoutes),
   "Search index and article list differ",
 );
 

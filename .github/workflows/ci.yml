@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 */2 * * *"
 
 permissions:
   contents: read
@@ -14,7 +16,48 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  source:
+    name: Resolve Desktop documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      revision: ${{ steps.desktop.outputs.revision }}
+      publish_key: ${{ steps.desktop.outputs.publish_key }}
+      build: ${{ steps.desktop.outputs.build }}
+      base_path: ${{ steps.pages.outputs.base_path }}
+    steps:
+      - name: Read Pages configuration
+        id: pages
+        uses: actions/configure-pages@v6.0.0
+      - name: Resolve master and check the published documentation
+        id: desktop
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          repo=Setsuna-Agent/setsuna-desktop
+          revision=$(gh api "repos/$repo/git/ref/heads/master" --jq .object.sha)
+          docs=$(gh api "repos/$repo/git/trees/$revision" --jq '.tree[] | select(.path == "docs" and .type == "tree") | .sha')
+          test -n "$docs"
+          publish_key="$GITHUB_SHA $docs"
+          build=true
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            published=$(curl --fail --silent --show-error --max-time 15 "$PAGES_URL/wiki-source.txt" || true)
+            if [[ "$published" == "$publish_key" ]]; then build=false; fi
+          fi
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "publish_key=$publish_key" >> "$GITHUB_OUTPUT"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: source
+    if: needs.source.outputs.build == 'true'
+    env:
+      WIKI_DESKTOP_REVISION: ${{ needs.source.outputs.revision }}
+      NEXT_PUBLIC_BASE_PATH: ${{ needs.source.outputs.base_path }}
     name: Check and build
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -34,15 +77,13 @@ jobs:
         run: pnpm lint
       - name: Check types
         run: pnpm typecheck
-      - name: Read Pages configuration
-        id: pages
-        uses: actions/configure-pages@v6.0.0
       - name: Build and validate static export
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PUBLISH_KEY: ${{ needs.source.outputs.publish_key }}
         run: |
           pnpm build
           pnpm check:export
+          printf '%s\n' "$PUBLISH_KEY" > out/wiki-source.txt
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5.0.0

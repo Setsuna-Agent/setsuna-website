@@ -4,11 +4,11 @@
   "private": true,
   "packageManager": "pnpm@7.33.7",
   "scripts": {
-    "dev": "pnpm wiki:prepare && next dev --hostname 127.0.0.1 --port 3001",
+    "dev": "node scripts/wiki/dev.mjs",
     "build": "pnpm wiki:prepare && next build",
     "start": "serve out --listen tcp://127.0.0.1:3001",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "pnpm wiki:prepare && next typegen && tsc --noEmit",
     "check:export": "node scripts/check-static-export.mjs",
     "format": "prettier --write .",
     "wiki:prepare": "node scripts/wiki/prepare.mjs"
@@ -31,6 +31,7 @@
     "eslint": "^9.39.1",
     "eslint-config-next": "16.3.5",
     "github-slugger": "2.0.0",
+    "highlight.js": "11",
     "marked": "17.0.6",
     "prettier": "^3.9.8",
     "serve": "14.2.6",

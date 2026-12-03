@@ -1,0 +1,111 @@
+html.wiki {
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--wiki-scroll-thumb) transparent;
+}
+.wiki
+  :is(
+    .wiki-directory-list,
+    .wiki-toc,
+    .wiki-table,
+    .wiki-prose pre,
+    .wiki-diagram > div,
+    .wiki-search-dialog
+  ) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--wiki-scroll-thumb) transparent;
+}
+
+/* Earlier WebKit versions use pseudo-elements for overflow controls. */
+@supports not (scrollbar-color: auto) {
+  html.wiki::-webkit-scrollbar,
+  .wiki ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  html.wiki::-webkit-scrollbar-thumb,
+  .wiki ::-webkit-scrollbar-thumb {
+    background: var(--wiki-scroll-thumb);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 12px;
+  }
+}
+
+.wiki-scroll-origin {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.wiki-back-to-top {
+  position: fixed;
+  z-index: 6;
+  inset-inline-end: max(var(--wiki-gutter), env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--wiki-line);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--wiki-body);
+  box-shadow: 0 3px 12px #1d261412;
+  visibility: hidden;
+  opacity: 0;
+}
+.wiki-back-to-top[data-visible="true"] {
+  visibility: visible;
+  opacity: 1;
+}
+.wiki-back-to-top:hover {
+  background: var(--wiki-surface);
+  color: var(--foreground);
+}
+.wiki summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+.wiki-reader-tools > details > summary > svg:last-child {
+  transform: rotate(-90deg);
+}
+.wiki-reader-tools > details[open] > summary > svg:last-child {
+  transform: rotate(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wiki-back-to-top {
+    transform: translateY(5px);
+    transition:
+      opacity 160ms ease,
+      transform 180ms ease,
+      visibility 180ms;
+  }
+  .wiki-back-to-top[data-visible="true"] {
+    transform: none;
+  }
+  .wiki-reader-tools > details > summary > svg:last-child {
+    transition: transform 200ms var(--ease-out);
+  }
+  /* Each disclosure has one content block. The grid track animates intrinsic
+     height in either direction while the native summary owns keyboard state. */
+  @supports (transition-behavior: allow-discrete) and
+    selector(details::details-content) {
+    .wiki-diagram details::details-content {
+      display: grid;
+      grid-template-rows: minmax(0, 0fr);
+      overflow: clip;
+      opacity: 0;
+      transition:
+        grid-template-rows 220ms var(--ease-out),
+        opacity 160ms ease,
+        content-visibility 220ms allow-discrete;
+    }
+    .wiki-diagram details[open]::details-content {
+      grid-template-rows: minmax(0, 1fr);
+      opacity: 1;
+    }
+  }
+}
