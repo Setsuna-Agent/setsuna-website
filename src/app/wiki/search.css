@@ -1,0 +1,67 @@
+.wiki-search-dialog {
+  position: fixed;
+  inset: min(16vh, 100px) auto auto 50%;
+  transform: translateX(-50%);
+  width: min(580px, calc(100% - 32px));
+  max-height: 70dvh;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--wiki-line);
+  border-radius: 14px;
+  box-shadow: 0 20px 64px #25292326;
+}
+.wiki-search-dialog::backdrop {
+  background: #20241f52;
+}
+.wiki-search-field {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--background);
+  display: flex;
+  align-items: center;
+  padding: 13px 17px;
+  gap: 12px;
+}
+.wiki-search-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  font-size: 16px;
+  outline: 0;
+}
+.wiki-search-field:focus-within {
+  box-shadow: inset 0 -2px var(--accent);
+}
+.wiki-search-field button {
+  padding: 5px;
+  cursor: pointer;
+}
+.wiki-search-status:not(:empty) {
+  padding: 14px 18px;
+  color: var(--wiki-dim);
+}
+.wiki-results {
+  padding: 6px;
+}
+.wiki-results a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+.wiki-results a:is(:hover, :focus-visible) {
+  background: var(--wiki-surface);
+}
+.wiki-results span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.wiki-results p {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--wiki-dim);
+  overflow-wrap: anywhere;
+}

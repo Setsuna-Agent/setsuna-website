@@ -1,0 +1,230 @@
+html.wiki {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #232522;
+  --accent: #a44123;
+  --focus-ring: var(--accent);
+  --wiki-line: #dedfd9;
+  --wiki-surface: #f5f6f3;
+  --wiki-body: #383b36;
+  --wiki-dim: #5c625a;
+  --wiki-scroll-thumb: #9da49a;
+  --wiki-header-height: 64px;
+  --wiki-width: 118rem;
+  --wiki-reader-columns: clamp(190px, 20%, 22rem) minmax(0, 1fr)
+    clamp(148px, 15%, 16.5rem);
+  --wiki-column-gap: clamp(28px, 3.5vw, 64px);
+  scroll-padding-top: calc(var(--wiki-header-height) + 24px);
+  --wiki-gutter: clamp(20px, 4vw, 62px);
+}
+.wiki-header {
+  position: sticky;
+  z-index: 8;
+  top: 0;
+  border-bottom: 1px solid var(--wiki-line);
+  background: var(--background);
+}
+.wiki-header-inner,
+.wiki-reader,
+.wiki-reader-rails {
+  width: min(100%, var(--wiki-width));
+  margin-inline: auto;
+  padding-inline: var(--wiki-gutter);
+}
+.wiki-header-inner {
+  height: var(--wiki-header-height);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "identity areas actions";
+  align-items: center;
+  gap: clamp(18px, 3vw, 44px);
+}
+.wiki-identity {
+  grid-area: identity;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wiki-areas {
+  grid-area: areas;
+  display: flex;
+  align-self: stretch;
+  align-items: stretch;
+  gap: clamp(16px, 1.8vw, 24px);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.wiki-areas a {
+  display: grid;
+  align-content: center;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--wiki-dim);
+}
+.wiki-areas a[aria-current="location"],
+.wiki-areas a:hover {
+  color: var(--foreground);
+}
+.wiki-areas a[aria-current="location"] {
+  font-weight: 650;
+}
+.wiki-areas a:focus-visible {
+  outline-offset: -2px;
+}
+.wiki-header-sep {
+  color: #76766e;
+  font-size: 22px;
+  font-weight: 300;
+}
+.wiki-wordmark {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  font-weight: 550;
+}
+.wiki-search-trigger,
+.wiki-article-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.wiki-search-trigger {
+  color: var(--wiki-dim);
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.wiki-header .wiki-search-trigger {
+  grid-area: actions;
+  justify-self: start;
+  min-height: 36px;
+  padding-inline-end: 10px;
+}
+.wiki-search-trigger:hover {
+  color: var(--foreground);
+}
+.wiki summary::-webkit-details-marker {
+  display: none;
+}
+.wiki-reader {
+  --wiki-reader-inset: 24px;
+  padding-block: var(--wiki-reader-inset) 88px;
+}
+.wiki-reader,
+.wiki-reader-rails {
+  display: grid;
+  align-items: start;
+  grid-template-columns: var(--wiki-reader-columns);
+  justify-content: center;
+  gap: var(--wiki-column-gap);
+}
+/* Share the article's grid tracks; both menus stay anchored to the viewport. */
+.wiki-reader-rails {
+  position: fixed;
+  inset-inline: 0;
+  top: calc(var(--wiki-header-height) + 1px + var(--wiki-reader-inset));
+  bottom: 20px;
+  grid-template-rows: minmax(0, 1fr);
+  pointer-events: none;
+}
+.wiki-toc {
+  grid-column: 3;
+}
+.wiki-sidebar,
+.wiki-toc {
+  min-height: 0;
+  max-height: 100%;
+  pointer-events: auto;
+}
+.wiki-sidebar {
+  display: flex;
+}
+.wiki-toc {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.wiki-toc h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.wiki-toc ul {
+  padding-inline-start: 1px;
+}
+.wiki-toc a,
+.wiki-section-menu li a {
+  display: block;
+  padding: 5px 2px;
+  color: var(--wiki-dim);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.wiki-toc a,
+.wiki-sidebar .wiki-directory-list a {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wiki-section-menu li a {
+  overflow-wrap: anywhere;
+}
+.wiki-toc a:hover,
+.wiki-section-menu li a:hover {
+  color: var(--accent);
+}
+.wiki-reading-column {
+  grid-column: 2;
+  min-width: 0;
+}
+.wiki-article-footer {
+  margin-top: 48px;
+  border-top: 1px solid var(--wiki-line);
+  padding-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  color: var(--wiki-dim);
+  font-size: 13px;
+}
+@media (min-width: 1081px) {
+  .wiki-header-inner {
+    grid-template-columns: var(--wiki-reader-columns);
+    justify-content: center;
+    column-gap: var(--wiki-column-gap);
+  }
+}
+@media (max-width: 1080px) {
+  .wiki-header .wiki-search-trigger {
+    justify-self: end;
+    padding-inline: 8px;
+  }
+  .wiki-reader,
+  .wiki-reader-rails {
+    grid-template-columns: minmax(168px, 196px) minmax(0, 46rem);
+  }
+  .wiki-toc {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .wiki-reader {
+    display: block;
+    padding-block: 20px calc(84px + env(safe-area-inset-bottom));
+  }
+  .wiki-reader-rails {
+    display: none;
+  }
+  html.wiki {
+    --wiki-header-height: 84px;
+  }
+  .wiki-header-inner {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 48px 1fr;
+    grid-template-areas: "identity actions" "areas areas";
+    gap: 0;
+  }
+  .wiki-areas {
+    gap: clamp(12px, 4vw, 24px);
+  }
+  .wiki-areas a {
+    font-size: 13px;
+  }
+}

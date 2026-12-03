@@ -1,9 +1,9 @@
 import Image from "next/image";
 import setsunaIcon from "../../public/images/setsuna.png";
 
-export function Brand({ label }: { label: string }) {
+export function Brand({ label, href = "#" }: { label: string; href?: string }) {
   return (
-    <a href="#" className="brand" aria-label={label}>
+    <a href={href} className="brand" aria-label={label}>
       <Image
         src={setsunaIcon}
         alt=""

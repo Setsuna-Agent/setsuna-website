@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 import { basePath } from "./src/lib/paths";
 
 const nextConfig: NextConfig = {
-  output: "export",
+  // During editing, removed Wiki routes should reach notFound() in the dev server.
+  output: process.env.NODE_ENV === "development" ? undefined : "export",
   trailingSlash: true,
   basePath,
   poweredByHeader: false,

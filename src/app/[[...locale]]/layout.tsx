@@ -1,17 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { geist } from "../font";
 import { notFound } from "next/navigation";
 import { localePath, locales, resolveLocale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { withBasePath } from "@/lib/paths";
 import "../globals.css";
-
-const geist = localFont({
-  src: "../../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
-  variable: "--font-geist",
-  weight: "100 900",
-  display: "swap",
-});
 
 type LocaleLayoutProps = {
   children: React.ReactNode;

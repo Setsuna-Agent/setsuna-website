@@ -30,7 +30,7 @@ export function SiteHeader({
               {messages[link.label]}
             </a>
           ))}
-          <a href={site.docs} target="_blank" rel="noreferrer">
+          <a href={site.docs}>
             {messages.docs}
           </a>
         </nav>
