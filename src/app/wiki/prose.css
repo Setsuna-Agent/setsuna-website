@@ -242,3 +242,64 @@
   margin-block: 2em;
   border-color: var(--wiki-line);
 }
+
+.wiki-article-copy {
+  display: none;
+  float: inline-end;
+  position: relative;
+  margin: 0.2rem 0 0.3rem 0.8rem;
+  color: var(--wiki-dim);
+  font-size: 13px;
+}
+[data-copy-ready] .wiki-article-copy {
+  display: block;
+}
+.wiki-article-copy summary,
+.wiki-copy-options button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 0.35rem 0.5rem;
+}
+.wiki-article-copy summary {
+  list-style: none;
+}
+.wiki-copy-options {
+  position: absolute;
+  z-index: 4;
+  inset-inline-end: 0;
+  margin-top: 4px;
+  min-width: 9.5rem;
+  padding: 4px;
+  border: 1px solid var(--wiki-line);
+  border-radius: 8px;
+  background: var(--background);
+  box-shadow: 0 4px 16px #23252214;
+}
+.wiki-copy-options button {
+  width: 100%;
+  justify-content: space-between;
+  color: var(--wiki-body);
+}
+.wiki-article-copy summary:hover,
+.wiki-copy-options button:is(:hover, :focus-visible) {
+  background: var(--wiki-surface);
+}
+.wiki-copy-options label,
+.wiki-copy-options textarea {
+  display: block;
+  padding: 0.4rem;
+}
+.wiki-copy-options textarea {
+  width: min(15rem, 65vw);
+  min-height: 5rem;
+  border: 1px solid var(--wiki-line);
+}
+.wiki-article-copy + .wiki-prose > h1 {
+  display: flow-root;
+}
+.wiki-article-copy + .wiki-prose > h1 + * {
+  clear: both;
+}

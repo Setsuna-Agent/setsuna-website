@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GithubIcon } from "@/components/github-icon";
+import { ArticleCopy } from "@/components/wiki/article-copy";
 import { ReaderNavigation } from "@/components/wiki/reader-navigation";
 import { WikiDirectory } from "@/components/wiki/directory";
 import { wikiRouteSlug } from "@/lib/paths";
@@ -29,7 +30,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function WikiArticle(props: Props) {
   const { page, pages } = await readPage(props);
-  const { html, headings, source } = wikiArticle(page);
+  const { html, markdown, headings, source } = wikiArticle(page);
   const sections = headings.filter((h) => h.level === 2);
   const area = wikiAreaFor(page);
   const nav = (
@@ -37,6 +38,7 @@ export default async function WikiArticle(props: Props) {
   );
   return (
     <ReaderNavigation sections={sections} directory={nav}>
+      <ArticleCopy key={page.slug} markdown={markdown} />
       <article
         id="main"
         tabIndex={-1}

@@ -47,9 +47,10 @@ const search = [];
 const articles = new Map();
 const digest = createHash("sha256");
 for (const [file, slug] of routes) {
+  const markdown = desktop.read(file);
   const { html, title, headings, sections } = renderArticle(
     file,
-    desktop.read(file),
+    markdown,
     desktop,
     routes,
   );
@@ -59,6 +60,7 @@ for (const [file, slug] of routes) {
   pages.push({ slug, title, group, listed });
   const article = JSON.stringify({
     html,
+    markdown,
     headings,
     source:
       repository + "/blob/" + desktop.revision + "/" + encodePathSegments(file),

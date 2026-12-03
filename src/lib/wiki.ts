@@ -10,7 +10,12 @@ export type WikiPage = {
   listed: boolean;
 };
 type Heading = { id: string; label: string; level: number };
-type Article = { html: string; headings: Heading[]; source: string };
+type Article = {
+  html: string;
+  markdown: string;
+  headings: Heading[];
+  source: string;
+};
 
 export const wikiAreas = [
   {
