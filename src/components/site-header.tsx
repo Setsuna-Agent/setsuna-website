@@ -1,4 +1,5 @@
 import { Brand } from "@/components/brand";
+import { DesktopDownloadLink } from "@/components/desktop-download-link";
 import { GithubIcon } from "@/components/github-icon";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { site } from "@/lib/site";
@@ -46,9 +47,7 @@ export function SiteHeader({
           >
             <GithubIcon />
           </a>
-          <a href="#download" className="button button-primary header-download">
-            {messages.download}
-          </a>
+          <DesktopDownloadLink label={messages.download} compact />
         </div>
       </div>
     </header>

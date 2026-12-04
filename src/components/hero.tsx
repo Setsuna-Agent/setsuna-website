@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Download } from "lucide-react";
+import { DesktopDownloadLink } from "@/components/desktop-download-link";
 import { useDesktopRelease } from "@/components/desktop-release-provider";
 import { GithubIcon } from "@/components/github-icon";
 import type { Messages } from "@/lib/i18n/messages";
@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 import heroImage from "../../public/images/hero.webp";
 
 export function Hero({ messages }: { messages: Messages["hero"] }) {
-  const release = useDesktopRelease();
+  const { release } = useDesktopRelease();
 
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -30,10 +30,7 @@ export function Hero({ messages }: { messages: Messages["hero"] }) {
             <p>{messages.tagline}</p>
           </div>
           <div className="hero-actions">
-            <a href="#download" className="button button-primary">
-              <Download size={18} aria-hidden="true" />
-              {messages.download}
-            </a>
+            <DesktopDownloadLink label={messages.download} />
             <a
               href={site.repository}
               className="button button-outline"

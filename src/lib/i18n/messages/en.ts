@@ -23,7 +23,7 @@ export const en: Messages = {
   hero: {
     release: "{version} released · Available for macOS and Windows",
     tagline: "Open-source desktop AI coding assistant",
-    download: "Download for macOS",
+    download: "Download",
     source: "View on GitHub",
     imageAlt:
       "Setsuna Desktop with project chat, a code diff, and the tools panel side by side",

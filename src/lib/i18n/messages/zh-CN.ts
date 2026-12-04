@@ -21,7 +21,7 @@ export const zhCN = {
   hero: {
     release: "{version} 已发布 · 支持 macOS 与 Windows",
     tagline: "开源的桌面 AI 编程助手",
-    download: "下载 macOS 版",
+    download: "下载",
     source: "在 GitHub 查看",
     imageAlt: "Setsuna Desktop 主界面，并排展示项目对话、代码差异与工具面板",
   },

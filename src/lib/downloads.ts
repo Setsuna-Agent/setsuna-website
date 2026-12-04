@@ -24,7 +24,10 @@ const variants = [
   },
 ] as const;
 
+export type DownloadTarget = (typeof variants)[number]["suffix"];
+
 type DownloadOption = {
+  target: DownloadTarget;
   system: "macos" | "windows";
   platform: string;
   architecture: string;
@@ -66,6 +69,7 @@ export async function fetchDesktopRelease(
     const assetRoot = `${site.repository}/releases/download/${encodeURIComponent(release.tag_name)}/`;
     const downloads = variants
       .map(({ system, platform, architecture, suffix, formats }) => ({
+        target: suffix,
         system,
         platform,
         architecture,

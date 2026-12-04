@@ -27,12 +27,12 @@ export default async function Home({
   return (
     <>
       {!segments?.length && <LanguageRedirect />}
-      <SiteHeader
-        locale={locale}
-        messages={messages.header}
-        homeLabel={messages.common.home}
-      />
       <DesktopReleaseProvider initialRelease={release}>
+        <SiteHeader
+          locale={locale}
+          messages={messages.header}
+          homeLabel={messages.common.home}
+        />
         <main id="main">
           <Hero messages={messages.hero} />
           <Features messages={messages.features} />

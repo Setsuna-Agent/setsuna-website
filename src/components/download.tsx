@@ -6,7 +6,7 @@ import type { Messages } from "@/lib/i18n/messages";
 import { site } from "@/lib/site";
 
 export function Download({ messages }: { messages: Messages["download"] }) {
-  const release = useDesktopRelease();
+  const { release } = useDesktopRelease();
 
   return (
     <section

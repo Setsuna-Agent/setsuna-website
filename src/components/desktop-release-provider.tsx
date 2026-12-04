@@ -1,9 +1,17 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { fetchDesktopRelease, type DesktopRelease } from "@/lib/downloads";
+import { detectDownloadTarget } from "@/lib/detect-download-target";
+import {
+  fetchDesktopRelease,
+  type DesktopRelease,
+  type DownloadTarget,
+} from "@/lib/downloads";
 
-const DesktopReleaseContext = createContext<DesktopRelease | null>(null);
+const DesktopReleaseContext = createContext<{
+  release: DesktopRelease | null;
+  target: DownloadTarget | null;
+}>({ release: null, target: null });
 
 export function DesktopReleaseProvider({
   initialRelease,
@@ -13,9 +21,13 @@ export function DesktopReleaseProvider({
   children: React.ReactNode;
 }) {
   const [liveRelease, setLiveRelease] = useState<DesktopRelease | null>(null);
+  const [target, setTarget] = useState<DownloadTarget | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
+    void detectDownloadTarget(navigator).then((target) => {
+      if (!controller.signal.aborted) setTarget(target);
+    });
     void fetchDesktopRelease({
       cache: "no-cache",
       signal: controller.signal,
@@ -26,7 +38,9 @@ export function DesktopReleaseProvider({
   }, []);
 
   return (
-    <DesktopReleaseContext.Provider value={liveRelease ?? initialRelease}>
+    <DesktopReleaseContext.Provider
+      value={{ release: liveRelease ?? initialRelease, target }}
+    >
       {children}
     </DesktopReleaseContext.Provider>
   );
