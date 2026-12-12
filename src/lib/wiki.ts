@@ -22,9 +22,21 @@ const wikiAreas = [
     entry: wikiStartSlug,
     groups: {
       start: "入门与配置",
+      conversations: "对话与协作",
       workspace: "项目工作台",
-      tasks: "自动化与创作",
-      help: "问题排查",
+      tasks: "自动化与助理",
+      creation: "图片、文件与设计",
+      help: "运行与排查",
+    },
+  },
+  {
+    title: "架构与原理",
+    entry: "architecture",
+    groups: {
+      architecture: "系统架构",
+      agent: "Agent 执行与协作",
+      runtime: "模型、上下文与工具",
+      mechanisms: "功能实现原理",
     },
   },
   {
@@ -35,7 +47,7 @@ const wikiAreas = [
   {
     title: "开发参考",
     entry: "development",
-    groups: { development: "从源码开发", architecture: "架构与数据流" },
+    groups: { development: "从源码开发" },
   },
 ] as const;
 type WikiArea = (typeof wikiAreas)[number];

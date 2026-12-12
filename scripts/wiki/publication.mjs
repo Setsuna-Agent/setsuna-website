@@ -6,12 +6,19 @@ import { articleSlug } from "./markdown.mjs";
 const groups = {
   start: [
     "first-conversation",
+    "guide/capabilities",
     "guide/installation",
     "guide/models",
     "guide/README",
     "guide/permissions",
   ],
+  conversations: [
+    "guide/conversation-modes",
+    "guide/subagents",
+    "guide/memory-and-context",
+  ],
   workspace: [
+    "guide/workbench",
     "guide/shortcuts",
     {
       file: "desktop/screenshots",
@@ -19,7 +26,7 @@ const groups = {
     },
     {
       file: "features/browser",
-      sections: ["在项目对话中使用浏览器"],
+      sections: ["在项目对话中使用浏览器", "管理浏览数据与扩展"],
       intro: false,
     },
     {
@@ -35,11 +42,23 @@ const groups = {
   tasks: [
     {
       file: "features/automation",
-      sections: ["创建、试跑和查看结果", "暂停、睡眠和删除会怎样"],
+      sections: [
+        "创建、试跑和查看结果",
+        "暂停、睡眠和删除会怎样",
+        "调度与持久化",
+        "无人值守边界",
+      ],
     },
     {
       file: "features/assistants",
-      sections: ["绑定 QQ 机器人", "产品入口与对象", "设置和取消提醒"],
+      sections: [
+        "绑定 QQ 机器人",
+        "产品入口与对象",
+        "设置和取消提醒",
+        "纵向调用链",
+        "执行与恢复约定",
+        "定时消息",
+      ],
       intro: false,
     },
     {
@@ -47,6 +66,9 @@ const groups = {
       sections: ["什么时候会收到通知"],
       intro: false,
     },
+  ],
+  creation: [
+    "guide/images-and-artifacts",
     {
       file: "features/design",
       sections: [
@@ -60,7 +82,176 @@ const groups = {
     },
     "features/design-commands",
   ],
-  help: ["guide/troubleshooting"],
+  help: ["guide/operations", "guide/troubleshooting"],
+  architecture: [
+    "architecture/README",
+    "architecture/runtime-flows",
+    {
+      file: "architecture/data-and-security",
+      sections: [
+        "进程与网络边界",
+        "Renderer 与 preload",
+        "路径安全",
+        "工具权限与审批",
+        "线程数据一致性",
+        "Provider metadata",
+        "Debug trace",
+        "数据迁移安全",
+      ],
+    },
+  ],
+  agent: [
+    {
+      file: "core/runtime/agent-loop",
+      sections: [
+        "从一条提问到多次模型请求",
+        "为什么模型回答后还会继续",
+        "一次普通 turn",
+        "Cancel 与终态",
+        "Queued input 与 steer",
+        "Goal",
+        "Collaboration / mailbox",
+        "Review",
+        "Title",
+        "Memory",
+        "Tool call/result 顺序",
+        "不变量",
+        "内置提示词与回复语言",
+      ],
+    },
+    "architecture/subagents",
+    {
+      file: "features/agent-state",
+      sections: [
+        "共同结构",
+        "Collaboration",
+        "Side Conversation",
+        "Goal",
+        "Memory",
+        "Thread Title Generation",
+        "Conversation Debug",
+      ],
+    },
+    {
+      file: "core/contracts/threads-and-events",
+      intro: false,
+      sections: [
+        "核心模型",
+        "Core RuntimeEvent 与 StoredThreadEvent",
+        "Sequence 不变量",
+        "Reducer",
+        "Queued turn input",
+        "Context compaction",
+        "Delete、truncate 与 regenerate",
+        "从消息创建对话分支",
+        "Protocol-aware history",
+        "RuntimeDebugTrace 不是 RuntimeEvent",
+      ],
+    },
+  ],
+  runtime: [
+    {
+      file: "core/runtime/context-and-environment",
+      intro: false,
+      sections: [
+        "RuntimeEnvironment",
+        "临时工作区",
+        "Environment resolver",
+        "图片传输",
+        "Sampling context builder",
+        "Prompt 组成",
+        "Project instructions",
+        "Project workflow",
+        "Git workspace prefix",
+        "Attachments",
+        "Review profile",
+        "Context compaction",
+        "Debug trace",
+      ],
+    },
+    {
+      file: "features/model-provider",
+      intro: false,
+      sections: [
+        "远程模型目录",
+        "配置与 Secret",
+        "Replay metadata",
+        "请求头与会话身份",
+        "Compaction",
+      ],
+    },
+    {
+      file: "core/runtime/tools-and-capabilities",
+      intro: false,
+      sections: [
+        "CompositeToolHost",
+        "内置会话读取",
+        "对话间消息",
+        "Loop tool pipeline",
+        "PC Local Tools",
+        "Shell 与 network",
+        "Background shell",
+        "Structured user input",
+        "Browser",
+        "Artifact",
+        "Web search",
+        "MCP",
+        "Skills",
+        "Plugins",
+        "First-party Plugin tools",
+        "Memory 与 workspace images",
+        "Hooks",
+      ],
+    },
+  ],
+  mechanisms: [
+    "architecture/feature-flows",
+    {
+      file: "features/desktop-workbench",
+      sections: [
+        "共同原生调用链",
+        "Review",
+        "Terminal",
+        "工作树",
+        "Network Proxy",
+        "Updater",
+        "Windows Sandbox",
+        "Workspace Apps",
+      ],
+    },
+    {
+      file: "features/tools-and-content",
+      sections: [
+        "Approval Review",
+        "Artifact",
+        "UI Card",
+        "Image Generation",
+        "Vision Recognition",
+        "Skills",
+        "Plugin Management",
+      ],
+    },
+    {
+      file: "features/operations-and-environment",
+      sections: ["Runtime Activity", "Usage", "Workspace Dependencies"],
+    },
+    {
+      file: "architecture/feature-composition",
+      intro: false,
+      sections: [
+        "所有权边界",
+        "各进程怎样装配",
+        "失败语义",
+        "Settings、事件与 renderer contribution",
+        "持久兼容责任",
+      ],
+    },
+    {
+      file: "features/README",
+      intro: false,
+      sections: ["包与进程对照", "各执行环境如何装配"],
+    },
+  ],
   extensions: [
     "extensions/README",
     {
@@ -109,23 +300,6 @@ const groups = {
         "模块对应",
         "Typecheck 与 architecture",
         "Lint 与 build",
-      ],
-    },
-  ],
-  architecture: [
-    "architecture/README",
-    "architecture/runtime-flows",
-    {
-      file: "architecture/data-and-security",
-      sections: [
-        "进程与网络边界",
-        "Renderer 与 preload",
-        "路径安全",
-        "工具权限与审批",
-        "线程数据一致性",
-        "Provider metadata",
-        "Debug trace",
-        "数据迁移安全",
       ],
     },
   ],
