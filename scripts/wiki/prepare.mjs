@@ -11,14 +11,8 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { openDesktop, repository } from "./source.mjs";
-import { articleSlug, renderArticle } from "./markdown.mjs";
-
-const repositoryIndexes = new Set([
-  "docs/README.md",
-  "docs/designs/README.md",
-  "docs/development/repository-scripts.md",
-  "docs/extensions/plugins/README.md",
-]);
+import { renderArticle } from "./markdown.mjs";
+import { publicArticles } from "./publication.mjs";
 
 // Next watches the catalog. Publish complete files and leave unchanged ones alone.
 function writeIfChanged(file, data) {
@@ -29,35 +23,27 @@ function writeIfChanged(file, data) {
 }
 
 const desktop = openDesktop();
-const routes = new Map(
-  [...desktop.files]
-    .filter((file) => file.startsWith("docs/") && file.endsWith(".md"))
-    .sort()
-    .map((file) => [file, articleSlug(file)]),
-);
+const selected = publicArticles(desktop);
+const routes = new Map(selected.map(({ file, slug }) => [file, slug]));
 if (!routes.has("docs/first-conversation.md"))
   throw new Error(
     "Desktop docs must include the Wiki entry docs/first-conversation.md",
   );
-if (new Set(routes.values()).size !== routes.size)
+if (new Set(routes.values()).size !== selected.length)
   throw new Error("Duplicate Wiki URL");
 
 const pages = [];
 const search = [];
 const articles = new Map();
 const digest = createHash("sha256");
-for (const [file, slug] of routes) {
-  const markdown = desktop.read(file);
+for (const { file, slug, group, markdown } of selected) {
   const { html, title, headings, sections } = renderArticle(
     file,
     markdown,
     desktop,
     routes,
   );
-  const group = file.split("/").length === 2 ? "guide" : file.split("/")[1];
-  const listed =
-    !repositoryIndexes.has(file) && !file.startsWith("docs/designs/history/");
-  pages.push({ slug, title, group, listed });
+  pages.push({ slug, title, group });
   const article = JSON.stringify({
     html,
     markdown,
@@ -67,10 +53,8 @@ for (const [file, slug] of routes) {
   });
   articles.set(encodeURIComponent(slug) + ".json", article);
   digest.update(article);
-  if (listed) {
-    for (const section of sections)
-      search.push({ slug, title, ...section, text: section.text.trim() });
-  }
+  for (const section of sections)
+    search.push({ slug, title, ...section, text: section.text.trim() });
 }
 
 const directory = ".wiki/articles";
@@ -84,10 +68,4 @@ for (const name of readdirSync(directory)) {
   if (name.endsWith(".json") && !articles.has(name))
     rmSync(path.join(directory, name));
 }
-console.log(
-  "Wiki: " +
-    pages.filter((page) => page.listed).length +
-    " listed, " +
-    pages.length +
-    " routes.",
-);
+console.log(`Wiki: ${pages.length} public articles.`);

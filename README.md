@@ -37,11 +37,24 @@ Wiki 的第一篇是[快速开始](https://setsuna-agent.github.io/setsuna-websi
 
 文章合入 Desktop 的 `master` 后，官网的定时任务每两小时核对一次已发布版本。只有 Desktop 的 `docs/` 或官网版本发生变化才重新构建发布。需要立即发布时，可在官网仓库的 Actions 中手动运行 **CI and GitHub Pages**。
 
-横向分类和文章归属在 [wiki.ts](src/lib/wiki.ts) 中维护。新增 Markdown 默认进入所属分类和全文搜索。历史记录与仓库专用索引仍可通过原地址访问，目录和搜索的收录规则见[生成脚本](scripts/wiki/prepare.mjs)。移动已有页面时，在 [markdown.mjs](scripts/wiki/markdown.mjs) 保留原先对外使用的文章地址。文内源码链接会指向发布时的 Desktop 版本。
+### 选择公开内容
 
-本地验证 Pages 的仓库子路径可使用以下命令。检查覆盖官网入口、整站内部链接、文章锚点和搜索结果目的地。
+官网按「使用指南」「插件与扩展」「开发参考」组织内容。[公开清单](scripts/wiki/publication.mjs)决定收录范围和组内顺序，[分类配置](src/lib/wiki.ts)决定每组的显示名称和入口。新增 Desktop 文档默认只留在仓库中。
+
+1. 在 Desktop 的 `docs/` 内写正文。适合公开的内容包括操作步骤、常见问题、插件开发示例和系统原理。维护脚本、内部设计评审、历史评测、发布流程和逐文件实现清单留在仓库。
+2. 在公开清单的对应分组里加入相对于 `docs/` 的路径，省略 `.md`。整篇收录时用字符串。只收录部分章节时，使用 `{ file: "features/browser", sections: ["在项目对话中使用浏览器"], intro: false }`。`sections` 按 Markdown 二级标题匹配，并保留下属小节。默认保留首个二级标题之前的介绍，`intro: false` 只保留文章标题和选中的章节。
+3. 修改标题时同步核对清单和链接。旧版 Desktop 缺少某篇文章或尚无对应公开内容时，该篇会跳过。移动已发布的文章时，在 [markdown.mjs](scripts/wiki/markdown.mjs) 保留原网址。
+4. 运行 `pnpm wiki:prepare`，核对 `.wiki/catalog.json`。取消收录会同时移除 Wiki 路由、侧栏、搜索和可复制正文。链接到未收录文件时仍可跳到对应版本的公开 GitHub 仓库。公开清单只控制官网展示，不能用来隐藏已提交到公共仓库的敏感信息。
+
+### 编写和检查流程图
+
+用 `mermaid` 围栏标记流程图。较长的调用链优先用 `flowchart TD` 纵向排列，为分支加上简短的条件。生成器在构建时把图绘制为内嵌 SVG，图下可以展开并复制源码。点击图可放大、拖动和切换同一篇文章中的其他图。搜索会匹配图中的文字。目录树、日志和命令示例继续使用相应的代码块。
+
+本地验证 Pages 的仓库子路径可使用以下命令。检查覆盖官网入口、导出的文章集合、导航、搜索结果、站内链接和锚点，也会比对图源与导出 SVG。
 
 ```sh
 NEXT_PUBLIC_BASE_PATH=/setsuna-website pnpm build
 NEXT_PUBLIC_BASE_PATH=/setsuna-website pnpm check:export
 ```
+
+使用 PowerShell 时，先在当前终端运行 `$env:NEXT_PUBLIC_BASE_PATH = "/setsuna-website"`，再依次运行 `pnpm build` 和 `pnpm check:export`。

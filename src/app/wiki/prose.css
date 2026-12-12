@@ -229,8 +229,20 @@
 .wiki-table tbody tr:nth-child(even) {
   background: #f9faf8;
 }
+.wiki-diagram > div > button {
+  display: block;
+  margin-inline: auto;
+  width: max-content;
+  max-width: max(100%, 40rem);
+  cursor: zoom-in;
+}
+.wiki-diagram > div > button:focus-visible {
+  outline-offset: -3px;
+}
 .wiki-diagram img {
-  max-width: none;
+  display: block;
+  height: auto;
+  max-width: 100%;
 }
 .wiki-diagram summary {
   cursor: pointer;

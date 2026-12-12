@@ -7,6 +7,7 @@ import type { WikiNavigationArea } from "@/lib/wiki";
 import { WikiDirectory } from "./directory";
 import { WikiHeader } from "./header";
 import { enableCodeCopy } from "./code-copy";
+import { DiagramPreview } from "./diagram-preview";
 
 export function WikiShell({
   areas,
@@ -24,10 +25,8 @@ export function WikiShell({
   const { slug } = useParams<{ slug?: string[] }>();
   const current = wikiRouteSlug(slug);
   const area =
-    areas.find(
-      ({ groups, unlisted }) =>
-        unlisted.includes(current) ||
-        groups.some(({ pages }) => pages.some((page) => page.slug === current)),
+    areas.find(({ groups }) =>
+      groups.some(({ pages }) => pages.some((page) => page.slug === current)),
     ) ?? areas[0];
   return (
     <>
@@ -44,6 +43,7 @@ export function WikiShell({
         </div>
         {children}
       </main>
+      <DiagramPreview key={current} reader={reader} />
     </>
   );
 }

@@ -14,11 +14,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { repository } from "./source.mjs";
 
 const aliases = {
-  "docs/README.md": "handbook",
   "docs/first-conversation.md": "quickstart",
   "docs/features/design.md": "design",
   "docs/features/automation.md": "automation",
-  "docs/design.md": "interface-guidelines",
 };
 
 export function articleSlug(file) {
@@ -46,8 +44,7 @@ const headingIcon = renderToStaticMarkup(
   createElement(LinkIcon, { size: 15, "aria-hidden": true }),
 );
 
-function renderCodeBlock({ lang, text }) {
-  const language = lang?.trim().split(/\s+/, 1)[0] || "";
+function renderCodeBlock(language, text) {
   const grammar = hljs.getLanguage(language);
   const label =
     grammar?.name === "Plain text" ? "纯文本" : grammar?.name || language;
@@ -62,6 +59,40 @@ function renderCodeBlock({ lang, text }) {
 <pre><code>${code}</code></pre></div>\n`;
 }
 
+// Render at build time, including on Pages subpaths. An SVG image does not load
+// external fonts, and must not share marker IDs or styles with another diagram.
+function renderDiagram(text, code, heading, source) {
+  let svg;
+  try {
+    svg = renderMermaidSVG(text, {
+      bg: "#ffffff",
+      fg: "#232522",
+      accent: "#a44123",
+      muted: "#485049",
+      line: "#727970",
+      padding: 18,
+      layerSpacing: 32,
+      nodeSpacing: 20,
+    }).replace(/^\s*@import url\([^\n]+\);/gm, "");
+  } catch (cause) {
+    throw new Error(`Cannot render Mermaid in ${source} (${heading})`, {
+      cause,
+    });
+  }
+  const data = Buffer.from(svg).toString("base64");
+  const xml = load(svg, { xml: true });
+  const labels = xml("text")
+    .map((_, node) => xml(node).text())
+    .get();
+  const alt = escapeHtml(heading + "流程图");
+  return {
+    labels,
+    html: `<figure class="wiki-diagram">
+<div><button type="button" aria-haspopup="dialog" aria-label="放大查看${alt}" title="放大查看"><img alt="${alt}" src="data:image/svg+xml;base64,${data}"></button></div>
+<details><summary>查看 Mermaid 图源</summary>${code}</details></figure>\n`,
+  };
+}
+
 function resolveLink(href, source, desktop, routes, image = false) {
   if (href.startsWith("#")) return href;
   if (/^(https?:\/\/|mailto:)/i.test(href)) return href;
@@ -74,6 +105,8 @@ function resolveLink(href, source, desktop, routes, image = false) {
   // Markdown filenames may contain a literal percent (e.g. "100%.md").
   const pathname = url.pathname.replace(/%(?![0-9a-f]{2})/gi, "%25");
   const file = decodeURIComponent(pathname).replace(/^\/|\/$/g, "");
+  if (file === "docs/README.md" && !image && !url.hash)
+    return basePath + wikiArticlePath(routes.get("docs/first-conversation.md"));
   const slug =
     routes.get(file) ?? routes.get(path.posix.join(file, "README.md"));
   if (slug && !image)
@@ -88,6 +121,7 @@ export function renderArticle(source, markdown, desktop, routes) {
   const slugger = new GithubSlugger();
   const headings = [];
   const sections = [];
+  const diagramLabels = [];
   const renderer = new Marked({
     renderer: {
       heading(token) {
@@ -127,24 +161,27 @@ export function renderArticle(source, markdown, desktop, routes) {
         );
       },
       code(token) {
-        const html = renderCodeBlock(token);
-        if (token.lang !== "mermaid") return html;
-        // A static image keeps the diagram and its renderer out of the client bundle.
-        const svg = renderMermaidSVG(token.text, {
-          bg: "#ffffff",
-          fg: "#232522",
-          accent: "#a44123",
-        });
-        const data = Buffer.from(svg).toString("base64");
-        const alt = escapeHtml((headings.at(-1)?.label ?? "") + "流程图");
-        return `<figure class="wiki-diagram"><div><img alt="${alt}" src="data:image/svg+xml;base64,${data}"></div><details><summary>查看 Mermaid 图源</summary>${html}</details></figure>`;
+        const language = token.lang?.trim().split(/\s+/, 1)[0] || "";
+        const code = renderCodeBlock(language, token.text);
+        if (language.toLowerCase() !== "mermaid") return code;
+        const diagram = renderDiagram(
+          token.text,
+          code,
+          headings.at(-1)?.label ?? "",
+          source,
+        );
+        diagramLabels.push(diagram.labels);
+        return diagram.html;
       },
     },
   });
   const html = renderer.parse(markdown);
   const $ = load(html, {}, false);
-  // Index the author's content, including code, without the reader controls.
+  // Search the visible labels, not Mermaid syntax or the reader controls.
   $(".wiki-code-bar").remove();
+  $(".wiki-diagram").each((index, figure) => {
+    $(figure).text(diagramLabels[index].join(" "));
+  });
   for (const node of $.root().children()) {
     const block = $(node);
     if (/^h[1-6]$/.test(node.name)) {
