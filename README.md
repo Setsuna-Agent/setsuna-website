@@ -39,7 +39,9 @@ Wiki 的第一篇是[快速开始](https://setsuna-agent.github.io/setsuna-websi
 
 ### 选择公开内容
 
-官网按「使用指南」「插件与扩展」「开发参考」组织内容。[公开清单](scripts/wiki/publication.mjs)决定收录范围和组内顺序，[分类配置](src/lib/wiki.ts)决定每组的显示名称和入口。新增 Desktop 文档默认只留在仓库中。
+官网按「使用指南」「架构与原理」「插件与扩展」「开发参考」组织内容。[公开清单](scripts/wiki/publication.mjs)决定收录范围和组内顺序，[分类配置](src/lib/wiki.ts)决定每组的显示名称和入口。新增 Desktop 文档默认只留在仓库中。
+
+新增功能时，先在 Desktop 的[功能全览](https://setsuna-agent.github.io/setsuna-website/wiki/guide/capabilities/)提供操作入口。需要解释执行过程时，从[架构导读](https://setsuna-agent.github.io/setsuna-website/wiki/architecture/)链接到对应原理，按[包与进程对照](https://setsuna-agent.github.io/setsuna-website/wiki/features/#包与进程对照)检查功能归属。检查[搜索词](src/lib/wiki-guides.ts)是否同时覆盖界面名称和常用说法，例如「子智能体」和「子代理」。
 
 1. 在 Desktop 的 `docs/` 内写正文。适合公开的内容包括操作步骤、常见问题、插件开发示例和系统原理。维护脚本、内部设计评审、历史评测、发布流程和逐文件实现清单留在仓库。
 2. 在公开清单的对应分组里加入相对于 `docs/` 的路径，省略 `.md`。整篇收录时用字符串。只收录部分章节时，使用 `{ file: "features/browser", sections: ["在项目对话中使用浏览器"], intro: false }`。`sections` 按 Markdown 二级标题匹配，并保留下属小节。默认保留首个二级标题之前的介绍，`intro: false` 只保留文章标题和选中的章节。
