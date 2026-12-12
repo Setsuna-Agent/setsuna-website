@@ -7,7 +7,6 @@ export type WikiPage = {
   slug: string;
   title: string;
   group: string;
-  listed: boolean;
 };
 type Heading = { id: string; label: string; level: number };
 type Article = {
@@ -17,73 +16,34 @@ type Article = {
   source: string;
 };
 
-export const wikiAreas = [
+const wikiAreas = [
   {
     title: "使用指南",
     entry: wikiStartSlug,
-    groups: { guide: "入门", workbench: "工作台功能" },
+    groups: {
+      start: "入门与配置",
+      workspace: "项目工作台",
+      tasks: "自动化与创作",
+      help: "问题排查",
+    },
   },
   {
     title: "插件与扩展",
     entry: "extensions",
-    groups: { extensions: "扩展与 MCP", plugins: "插件", skills: "Skill" },
+    groups: { extensions: "选择与接入", plugins: "开发插件" },
   },
   {
-    title: "工程开发",
+    title: "开发参考",
     entry: "development",
-    groups: {
-      development: "本地开发",
-      features: "功能实现",
-      desktop: "桌面应用",
-      core: "核心与运行时",
-      other: "开发参考",
-    },
-  },
-  {
-    title: "架构与设计",
-    entry: "architecture",
-    groups: {
-      architecture: "系统架构",
-      interface: "界面规范",
-      designs: "现行设计",
-      history: "历史决策",
-    },
+    groups: { development: "从源码开发", architecture: "架构与数据流" },
   },
 ] as const;
-export type WikiArea = (typeof wikiAreas)[number];
-
-const knownGroups = new Set(
-  wikiAreas.flatMap((area) => Object.keys(area.groups)),
-);
-
-const workbenchGuides = new Set([
-  "design",
-  "automation",
-  "features/design-commands",
-  "features/assistants",
-  "features/browser",
-  "features/computer-use",
-  "features/diagnostics",
-  "features/notifications",
-  "features/pull-requests",
-]);
-
-// Some functional guides live beside implementation notes in Desktop's source tree.
-function wikiGroup(page: WikiPage) {
-  if (workbenchGuides.has(page.slug)) return "workbench";
-  if (page.slug.startsWith("designs/history/")) return "history";
-  if (page.slug === "interface-guidelines") return "interface";
-  if (page.slug === "features/mcp") return "extensions";
-  if (page.group === "extensions") {
-    const family = page.slug.split("/")[1];
-    if (family === "plugins" || family === "skills") return family;
-  }
-  return knownGroups.has(page.group) ? page.group : "other";
-}
+type WikiArea = (typeof wikiAreas)[number];
 
 export function wikiAreaFor(page: WikiPage) {
-  const group = wikiGroup(page);
-  return wikiAreas.find((area) => Object.hasOwn(area.groups, group))!;
+  const area = wikiAreas.find((area) => Object.hasOwn(area.groups, page.group));
+  if (!area) throw new Error("Unknown Wiki group: " + page.group);
+  return area;
 }
 
 export const wikiVersion = catalog.version;
@@ -93,23 +53,9 @@ export function wikiPages(): WikiPage[] {
 }
 
 export function wikiGroups(pages: WikiPage[], area: WikiArea) {
-  const groups = Map.groupBy(
-    pages.filter((page) => page.listed),
-    wikiGroup,
-  );
   return Object.entries(area.groups).flatMap(([key, name]) => {
-    const members = groups.get(key);
-    if (!members?.length) return [];
-    return [
-      {
-        key,
-        name,
-        pages: members.toSorted(
-          (a, b) =>
-            Number(b.slug === area.entry) - Number(a.slug === area.entry),
-        ),
-      },
-    ];
+    const members = pages.filter((page) => page.group === key);
+    return members.length ? [{ key, name, pages: members }] : [];
   });
 }
 
@@ -118,9 +64,6 @@ export function wikiNavigation(pages: WikiPage[]) {
     entry: area.entry,
     title: area.title,
     groups: wikiGroups(pages, area),
-    unlisted: pages
-      .filter((page) => !page.listed && wikiAreaFor(page) === area)
-      .map((page) => page.slug),
   }));
 }
 export type WikiNavigationArea = ReturnType<typeof wikiNavigation>[number];
